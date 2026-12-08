@@ -153,7 +153,7 @@ player asked for. The pattern that keeps that safe: the agent's plan ends in a s
 (`MC-PLUGIN: install modrinth <slug>`), the operator script checks it with a regex, and runs it over an SSH key that
 the server's `authorized_keys` locks to **one helper script** (`restrict,command=...`). The helper does its own
 checks (free plugins only, matching server version, size limit) and refuses everything else, which falls back to
-normal approval. See the CrumpCraft dashboard repo for a full implementation.
+normal approval. See [CrumpCraft](https://github.com/crumpyss/crumpcraft) for a full implementation.
 
 ## Tests
 
