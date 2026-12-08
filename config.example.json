@@ -1,0 +1,15 @@
+{
+  "forge_url": "https://git.example.lan",
+  "repo": "homelab/homelab",
+  "owner": "your-forgejo-username",
+  "operator_bot": "claude-ops",
+  "noc_bot": "noc-bot",
+  "noc_name": "NOC",
+  "requesters": [],
+  "workdir": "~/homelab",
+  "claude_bin": "~/.local/bin/claude",
+  "home_assistant": "",
+  "notify_target": "",
+  "wake_webhook_url": "",
+  "wake_host": "noc"
+}

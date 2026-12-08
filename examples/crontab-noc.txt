@@ -1,0 +1,7 @@
+# NOC machine. Wakes the NOC agent only when a watched host is down or its inbox has work,
+# so a healthy, quiet homelab costs no AI usage at all.
+PATH=/usr/local/bin:/usr/bin:/bin
+S=/home/YOU/homelab/scripts
+
+*/15 * * * * python3 $S/noc-watch.py
+*/15 * * * * python3 $S/noc-inbox.py

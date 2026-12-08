@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+scripts/noc-targets.txt
+config.json
+*-token
+*.key

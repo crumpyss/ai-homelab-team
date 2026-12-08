@@ -1,0 +1,10 @@
+# NOC watcher targets (copy to noc-targets.txt next to noc-watch.py). One line per host:
+#   name  ip  port  [note]
+# port "-" means ping only (no TCP connect). One port per host: the service that matters.
+# Don't use port 53 if your firewall redirects DNS (it will always look open). No port sweeps.
+firewall      192.168.1.1     443   web UI
+proxmox-1     192.168.1.10    8006  Proxmox web UI
+nas           192.168.1.20    445   SMB
+reverse-proxy 192.168.1.30    443
+home-assist   192.168.1.40    8123
+printer       192.168.1.50    -     ping only

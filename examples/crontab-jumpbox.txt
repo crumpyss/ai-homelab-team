@@ -1,0 +1,12 @@
+# Jump box (operator). `crontab -e` as the user that runs Claude Code.
+# flock keeps runs from overlapping; logs go to ~/.config/ai-team/.
+PATH=/home/YOU/.local/bin:/usr/local/bin:/usr/bin:/bin
+S=/home/YOU/homelab/scripts
+L=/home/YOU/.config/ai-team
+
+# Operator loop: triage, plan, execute approved work. Claude only starts when there is work.
+*/10 * * * * flock -n $L/operator.lock python3 $S/run-operator.py >> $L/operator.log 2>&1
+
+# Optional: phone notifications and the Approve button (Home Assistant).
+*/2 * * * *  flock -n $L/notify-poll.lock   python3 $S/notify.py poll   >> $L/notify.log 2>&1
+*/5 * * * *  flock -n $L/notify-listen.lock python3 $S/notify.py listen >> $L/notify.log 2>&1
